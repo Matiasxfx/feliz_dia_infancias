@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Día de las Infancias!</title>
+    <style>
+        body { font-family: 'Comic Sans MS', cursive; padding: 20px; background-color: #fdfbf7; color: #4a4a4a; text-align: center; }
+        .title { color: #d63384; font-size: 24pt; }
+        .container { max-width: 600px; margin: 0 auto; background: #fff; padding: 20px; border: 4px dashed #ffc107; border-radius: 20px; }
+        .cancion-card { background: #e7f5ff; padding: 15px; margin: 10px 0; border-radius: 15px; border-left: 8px solid #20c997; }
+        h3 { margin: 0 0 10px 0; color: #fd7e14; }
+        audio { width: 100%; }
+    </style>
+</head>
+<body>
+
+    <h1 class="title">¡FELIZ DÍA DE LAS INFANCIAS!</h1>
+    
+    <div class="container">
+        <!-- Canciones -->
+        <div class="cancion-card">
+            <h3>¡Cebra Cadabra!</h3>
+            <audio controls class="reproductor"><source src="https://fqplcqvnektwudctfqdq.supabase.co/storage/v1/object/public/canciones-jardin/cancion_1.mp3" type="audio/mpeg"></audio>
+        </div>
+        <div class="cancion-card">
+            <h3>¡Sapo Pepe!</h3>
+            <audio controls class="reproductor"><source src="https://fqplcqvnektwudctfqdq.supabase.co/storage/v1/object/public/canciones-jardin/cancion_2.mp3" type="audio/mpeg"></audio>
+        </div>
+        <div class="cancion-card">
+            <h3>¡Pajaritos a Bailar!</h3>
+            <audio controls class="reproductor"><source src="https://fqplcqvnektwudctfqdq.supabase.co/storage/v1/object/public/canciones-jardin/cancion_3.mp3" type="audio/mpeg"></audio>
+        </div>
+        <div class="cancion-card">
+            <h3>¡Pinguinos a Bailar!</h3>
+            <audio controls class="reproductor"><source src="https://fqplcqvnektwudctfqdq.supabase.co/storage/v1/object/public/canciones-jardin/cancion_4.mp3" type="audio/mpeg"></audio>
+        </div>
+        <div class="cancion-card">
+            <h3>¿Que le pasa al cerdito enojón?</h3>
+            <audio controls class="reproductor"><source src="https://fqplcqvnektwudctfqdq.supabase.co/storage/v1/object/public/canciones-jardin/cancion_5.mp3" type="audio/mpeg"></audio>
+        </div>
+    </div>
+
+    <script>
+        // Esta función hace la magia
+        const audios = document.querySelectorAll('.reproductor');
+        
+        audios.forEach(audio => {
+            audio.addEventListener('play', () => {
+                audios.forEach(otroAudio => {
+                    if (otroAudio !== audio) {
+                        otroAudio.pause();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
